@@ -1,0 +1,15 @@
+finanzas-pro/
+├── index.html              # Página principal
+├── styles/
+│   ├── main.css           # Estilos principales
+│   └── responsive.css     # Estilos responsivos
+├── js/
+│   ├── app.js             # Inicialización y lógica principal
+│   ├── transactions.js    # Gestión de transacciones
+│   ├── categories.js      # Gestión de categorías
+│   ├── budget.js          # Gestión de presupuestos
+│   ├── charts.js          # Visualización de gráficos
+│   ├── storage.js         # Manejo de localStorage
+│   └── utils.js           # Utilidades generales
+└── assets/
+    └── icons/             # Iconos e imágenes

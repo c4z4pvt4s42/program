@@ -1,0 +1,57 @@
+@media (max-width: 768px) {
+    .app-header {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 15px;
+    }
+    
+    .balance-summary {
+        width: 100%;
+        justify-content: space-between;
+    }
+    
+    .balance-item .amount {
+        font-size: 1.2rem;
+    }
+    
+    .navigation {
+        flex-direction: column;
+    }
+    
+    .section-header {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 15px;
+    }
+    
+    .filter-controls {
+        flex-direction: column;
+    }
+    
+    .transaction-item {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 10px;
+    }
+    
+    .transaction-actions {
+        align-self: flex-end;
+    }
+    
+    .budget-summary {
+        flex-direction: column;
+        gap: 15px;
+    }
+    
+    .charts-container {
+        grid-template-columns: 1fr;
+    }
+    
+    .categories-grid {
+        grid-template-columns: 1fr;
+    }
+    
+    .budget-categories {
+        grid-template-columns: 1fr;
+    }
+}

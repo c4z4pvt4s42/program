@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Finanzas Pro</title>
+    <link rel="stylesheet" href="styles/main.css">
+    <link rel="stylesheet" href="styles/responsive.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+    <div class="app-container">
+        <header class="app-header">
+            <h1>Finanzas Pro</h1>
+            <div class="balance-summary">
+                <div class="balance-item">
+                    <span class="label">Balance Total:</span>
+                    <span id="total-balance" class="amount">$0.00</span>
+                </div>
+                <div class="balance-item">
+                    <span class="label">Ingresos:</span>
+                    <span id="total-income" class="amount income">$0.00</span>
+                </div>
+                <div class="balance-item">
+                    <span class="label">Gastos:</span>
+                    <span id="total-expenses" class="amount expense">$0.00</span>
+                </div>
+            </div>
+        </header>
+
+        <main class="app-main">
+            <nav class="navigation">
+                <button class="nav-btn active" data-section="transactions">Transacciones</button>
+                <button class="nav-btn" data-section="categories">Categorías</button>
+                <button class="nav-btn" data-section="budget">Presupuesto</button>
+                <button class="nav-btn" data-section="reports">Reportes</button>
+            </nav>
+
+            <!-- Sección Transacciones -->
+            <section id="transactions-section" class="section active">
+                <div class="section-header">
+                    <h2>Transacciones</h2>
+                    <button id="add-transaction-btn" class="btn-primary">Agregar Transacción</button>
+                </div>
+                <div class="filter-controls">
+                    <select id="filter-month">
+                        <option value="all">Todos los meses</option>
+                        <!-- Opciones de meses se generarán dinámicamente -->
+                    </select>
+                    <select id="filter-category">
+                        <option value="all">Todas las categorías</option>
+                        <!-- Opciones de categorías se generarán dinámicamente -->
+                    </select>
+                </div>
+                <div class="transactions-list" id="transactions-list">
+                    <!-- Las transacciones se cargarán aquí -->
+                </div>
+            </section>
+
+            <!-- Sección Categorías -->
+            <section id="categories-section" class="section">
+                <div class="section-header">
+                    <h2>Categorías</h2>
+                    <button id="add-category-btn" class="btn-primary">Agregar Categoría</button>
+                </div>
+                <div class="categories-grid" id="categories-grid">
+                    <!-- Las categorías se cargarán aquí -->
+                </div>
+            </section>
+
+            <!-- Sección Presupuesto -->
+            <section id="budget-section" class="section">
+                <div class="section-header">
+                    <h2>Presupuesto Mensual</h2>
+                    <button id="set-budget-btn" class="btn-primary">Establecer Presupuesto</button>
+                </div>
+                <div class="budget-overview">
+                    <div class="budget-summary">
+                        <div class="budget-item">
+                            <span class="label">Presupuesto Total:</span>
+                            <span id="total-budget" class="amount">$0.00</span>
+                        </div>
+                        <div class="budget-item">
+                            <span class="label">Gastado:</span>
+                            <span id="total-spent" class="amount expense">$0.00</span>
+                        </div>
+                        <div class="budget-item">
+                            <span class="label">Disponible:</span>
+                            <span id="total-available" class="amount income">$0.00</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="budget-categories" id="budget-categories">
+                    <!-- Los presupuestos por categoría se cargarán aquí -->
+                </div>
+            </section>
+
+            <!-- Sección Reportes -->
+            <section id="reports-section" class="section">
+                <div class="section-header">
+                    <h2>Reportes Financieros</h2>
+                    <div class="report-controls">
+                        <select id="report-period">
+                            <option value="month">Mes Actual</option>
+                            <option value="quarter">Últimos 3 Meses</option>
+                            <option value="year">Año Actual</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="charts-container">
+                    <div class="chart-card">
+                        <h3>Gastos por Categoría</h3>
+                        <canvas id="category-chart"></canvas>
+                    </div>
+                    <div class="chart-card">
+                        <h3>Ingresos vs Gastos</h3>
+                        <canvas id="income-expense-chart"></canvas>
+                    </div>
+                    <div class="chart-card full-width">
+                        <h3>Tendencia Mensual</h3>
+                        <canvas id="trend-chart"></canvas>
+                    </div>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <!-- Modal para agregar/editar transacción -->
+    <div id="transaction-modal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3 id="transaction-modal-title">Agregar Transacción</h3>
+                <span class="close">&times;</span>
+            </div>
+            <form id="transaction-form">
+                <div class="form-group">
+                    <label for="transaction-type">Tipo</label>
+                    <select id="transaction-type" required>
+                        <option value="income">Ingreso</option>
+                        <option value="expense">Gasto</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label for="transaction-amount">Monto</label>
+                    <input type="number" id="transaction-amount" step="0.01" min="0" required>
+                </div>
+                <div class="form-group">
+                    <label for="transaction-description">Descripción</label>
+                    <input type="text" id="transaction-description" required>
+                </div>
+                <div class="form-group">
+                    <label for="transaction-category">Categoría</label>
+                    <select id="transaction-category" required>
+                        <!-- Las opciones se cargarán dinámicamente -->
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label for="transaction-date">Fecha</label>
+                    <input type="date" id="transaction-date" required>
+                </div>
+                <div class="form-actions">
+                    <button type="button" class="btn-secondary" id="cancel-transaction">Cancelar</button>
+                    <button type="submit" class="btn-primary">Guardar</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Modal para agregar/editar categoría -->
+    <div id="category-modal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3 id="category-modal-title">Agregar Categoría</h3>
+                <span class="close">&times;</span>
+            </div>
+            <form id="category-form">
+                <div class="form-group">
+                    <label for="category-name">Nombre</label>
+                    <input type="text" id="category-name" required>
+                </div>
+                <div class="form-group">
+                    <label for="category-type">Tipo</label>
+                    <select id="category-type" required>
+                        <option value="income">Ingreso</option>
+                        <option value="expense">Gasto</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label for="category-color">Color</label>
+                    <input type="color" id="category-color" value="#3498db">
+                </div>
+                <div class="form-actions">
+                    <button type="button" class="btn-secondary" id="cancel-category">Cancelar</button>
+                    <button type="submit" class="btn-primary">Guardar</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Scripts -->
+    <script src="js/utils.js"></script>
+    <script src="js/storage.js"></script>
+    <script src="js/categories.js"></script>
+    <script src="js/transactions.js"></script>
+    <script src="js/budget.js"></script>
+    <script src="js/charts.js"></script>
+    <script src="js/app.js"></script>
+</body>
+</html>
